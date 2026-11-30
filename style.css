@@ -1,0 +1,1290 @@
+
+/* =========================================
+   🌸 TUHFAT AL ATFAL
+   أكاديمية التجويد الذكية
+   ========================================= */
+
+:root {
+    --pink: #e9a8c9;
+    --pink-dark: #c96da4;
+    --pink-light: #fff0f7;
+    --purple: #9870c9;
+    --purple-dark: #7650a8;
+    --purple-light: #f1eaff;
+    --white: #ffffff;
+    --background: #fff9fc;
+    --text: #493b55;
+    --muted: #96899e;
+    --border: #f0dfed;
+    --success: #78b99a;
+    --danger: #d87585;
+    --shadow: 0 8px 25px rgba(146, 100, 160, 0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.8;
+    transition: background 0.3s, color 0.3s;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   شاشة التحميل
+   ========================================= */
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(135deg, #fff0f7, #eee4ff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s;
+}
+
+.loading-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-logo {
+    font-size: 65px;
+    animation: float 2s infinite ease-in-out;
+}
+
+.loading-screen h2 {
+    color: var(--purple-dark);
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.loading-screen p {
+    color: var(--pink-dark);
+}
+
+/* =========================================
+   الحركات
+   ========================================= */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* =========================================
+   رأس الصفحة
+   ========================================= */
+
+.main-header {
+    background: linear-gradient(120deg, #f8d8e9, #e9ddff);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 55px;
+    height: 55px;
+    background: white;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    box-shadow: var(--shadow);
+}
+
+.brand h1 {
+    color: var(--purple-dark);
+    font-size: 23px;
+}
+
+.brand p {
+    color: var(--pink-dark);
+    font-size: 12px;
+}
+
+.theme-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    font-size: 21px;
+    box-shadow: var(--shadow);
+}
+
+/* =========================================
+   القائمة
+   ========================================= */
+
+.main-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 15px 5%;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-btn {
+    background: transparent;
+    color: var(--muted);
+    padding: 9px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: var(--purple-light);
+    color: var(--purple-dark);
+}
+
+/* =========================================
+   المحتوى
+   ========================================= */
+
+main {
+    width: min(1150px, 92%);
+    margin: 35px auto;
+    min-height: 500px;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+/* =========================================
+   الصفحة الرئيسية
+   ========================================= */
+
+.welcome-section {
+    background: linear-gradient(120deg, #f9dbea, #e8dcff);
+    padding: 45px;
+    border-radius: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow);
+}
+
+.welcome-content {
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.7);
+    color: var(--pink-dark);
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.welcome-content h2 {
+    font-size: clamp(30px, 5vw, 45px);
+    line-height: 1.5;
+    color: var(--purple-dark);
+}
+
+.welcome-content p {
+    color: #725f80;
+    margin: 15px 0 25px;
+    max-width: 480px;
+}
+
+.welcome-decoration {
+    font-size: 120px;
+    position: relative;
+    animation: float 4s infinite ease-in-out;
+}
+
+.welcome-decoration span {
+    position: absolute;
+    font-size: 35px;
+}
+
+.welcome-decoration span:first-child {
+    top: 0;
+    right: -20px;
+}
+
+.welcome-decoration span:last-child {
+    bottom: 0;
+    left: -10px;
+}
+
+/* =========================================
+   الأزرار
+   ========================================= */
+
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+    padding: 11px 23px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.primary-btn {
+    color: white;
+    background: linear-gradient(120deg, var(--pink-dark), var(--purple));
+    box-shadow: 0 5px 15px rgba(169, 105, 177, 0.2);
+}
+
+.secondary-btn {
+    background: var(--purple-light);
+    color: var(--purple-dark);
+}
+
+.danger-btn {
+    background: #fff0f1;
+    color: var(--danger);
+    margin-top: 25px;
+}
+
+.primary-btn:hover {
+    filter: brightness(1.06);
+}
+
+/* =========================================
+   الإحصائيات
+   ========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px 12px;
+    text-align: center;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.stat-icon {
+    font-size: 28px;
+}
+
+.stat-card h3 {
+    color: var(--purple-dark);
+    font-size: 26px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   العناوين
+   ========================================= */
+
+.section-heading {
+    margin: 35px 0 18px;
+}
+
+.section-heading h2,
+.section-heading h3 {
+    color: var(--purple-dark);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-emoji {
+    width: 60px;
+    height: 60px;
+    background: var(--pink-light);
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    font-size: 30px;
+}
+
+.page-heading h2 {
+    color: var(--purple-dark);
+    font-size: 25px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   البطاقات
+   ========================================= */
+
+.feature-grid,
+.lesson-grid,
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.feature-card,
+.lesson-card,
+.challenge-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.feature-card:hover,
+.lesson-card:hover,
+.challenge-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--pink);
+    box-shadow: 0 12px 30px rgba(170, 112, 183, 0.15);
+}
+
+.feature-card {
+    cursor: pointer;
+}
+
+.feature-icon,
+.challenge-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.feature-card h3,
+.lesson-card h4,
+.challenge-card h3 {
+    color: var(--purple-dark);
+    margin-bottom: 6px;
+}
+
+.feature-card p,
+.lesson-card p,
+.challenge-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.feature-card span:last-child {
+    display: block;
+    color: var(--pink-dark);
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.daily-card {
+    background: linear-gradient(120deg, #fff0f7, #f2ebff);
+    margin-top: 30px;
+    padding: 22px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.daily-icon {
+    font-size: 38px;
+}
+
+/* =========================================
+   المتن
+   ========================================= */
+
+.matn-intro,
+.lesson-intro {
+    background: linear-gradient(120deg, #fff0f7, #f1eaff);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.matn-intro h3,
+.lesson-intro h3 {
+    color: var(--purple-dark);
+    margin-bottom: 8px;
+}
+
+.matn-intro p,
+.lesson-intro p {
+    color: #806d8e;
+    font-size: 14px;
+}
+
+.matn-tools {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.matn-tools input,
+.matn-tools select {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(152, 112, 201, 0.1);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--purple-dark);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.progress-track,
+.quiz-progress-track {
+    height: 10px;
+    background: #f0e8f3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+.matn-progress {
+    margin: 25px 0;
+}
+
+.verse-list {
+    display: grid;
+    gap: 14px;
+}
+
+.verse-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.verse-card.learned {
+    border-right: 5px solid var(--success);
+}
+
+.verse-number {
+    display: inline-grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    border-radius: 50%;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.verse-text {
+    font-family: "Amiri", serif;
+    font-size: 23px;
+    line-height: 2.1;
+    color: #514064;
+    margin: 12px 0;
+}
+
+.verse-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.verse-actions button {
+    padding: 7px 13px;
+    border-radius: 18px;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    font-size: 12px;
+}
+
+.verse-details,
+.lesson-viewer,
+.challenge-area {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: var(--shadow);
+    position: relative;
+    animation: fadeIn 0.3s;
+}
+
+.detail-verse-text {
+    background: var(--pink-light);
+    padding: 18px;
+    border-radius: 15px;
+    font-family: "Amiri", serif;
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+.detail-section {
+    background: #fcf9ff;
+    padding: 15px;
+    border-radius: 13px;
+    margin: 12px 0;
+}
+
+.detail-section h4 {
+    color: var(--purple-dark);
+}
+
+.close-btn {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+}
+
+/* =========================================
+   الدروس
+   ========================================= */
+
+.lesson-category {
+    margin: 30px 0;
+}
+
+.lesson-category > h3 {
+    color: var(--purple-dark);
+    margin-bottom: 15px;
+}
+
+.lesson-card {
+    cursor: pointer;
+}
+
+.lesson-symbol {
+    font-size: 30px;
+}
+
+.lesson-status {
+    display: block;
+    margin-top: 12px;
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.lesson-content {
+    line-height: 2;
+}
+
+.lesson-content h4 {
+    color: var(--purple-dark);
+    margin: 18px 0 8px;
+}
+
+.lesson-example {
+    background: var(--pink-light);
+    padding: 15px;
+    border-radius: 14px;
+    margin: 12px 0;
+    font-family: "Amiri", serif;
+    font-size: 22px;
+}
+
+/* =========================================
+   خريطة التجويد
+   ========================================= */
+
+.mindmap {
+    background: linear-gradient(135deg, #fff0f7, #f0e9ff);
+    border-radius: 25px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.mindmap-center {
+    display: inline-block;
+    padding: 18px 30px;
+    border-radius: 50px;
+    color: white;
+    background: linear-gradient(120deg, var(--pink-dark), var(--purple));
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.mindmap-branches {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.mindmap-node {
+    padding: 16px 10px;
+    border-radius: 15px;
+    background: white;
+    color: var(--purple-dark);
+    border: 1px solid var(--border);
+    font-weight: bold;
+}
+
+.mindmap-node:hover {
+    background: var(--purple-light);
+}
+
+.info-note {
+    background: #fff9e9;
+    border-right: 4px solid #e7c36d;
+    padding: 17px;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* =========================================
+   الاختبارات
+   ========================================= */
+
+.quiz-start,
+.quiz-result {
+    text-align: center;
+    padding: 45px 20px;
+    background: linear-gradient(120deg, #fff0f7, #f1eaff);
+    border-radius: 25px;
+}
+
+.quiz-decoration,
+.result-icon {
+    font-size: 55px;
+    animation: float 3s infinite;
+}
+
+.quiz-start h3,
+.quiz-result h3 {
+    color: var(--purple-dark);
+    margin: 12px 0;
+}
+
+.quiz-start p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.quiz-container {
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--purple-dark);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.quiz-container h3 {
+    margin: 25px 0;
+    font-size: 19px;
+}
+
+.answers-container {
+    display: grid;
+    gap: 12px;
+}
+
+.answer-option {
+    text-align: right;
+    padding: 14px;
+    border-radius: 13px;
+    background: #faf6ff;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.answer-option:hover {
+    background: var(--purple-light);
+}
+
+.answer-option.correct {
+    background: #e9f8ef;
+    border-color: var(--success);
+    color: #397e5d;
+}
+
+.answer-option.wrong {
+    background: #fff0f1;
+    border-color: var(--danger);
+    color: #b34c61;
+}
+
+.answer-feedback {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.quiz-result p {
+    margin: 15px 0;
+}
+
+/* =========================================
+   التحديات والأوسمة
+   ========================================= */
+
+.challenge-grid {
+    margin-bottom: 30px;
+}
+
+.challenge-card {
+    text-align: center;
+}
+
+.challenge-card button {
+    margin-top: 15px;
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.badge-card {
+    text-align: center;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 18px 8px;
+    border-radius: 18px;
+    opacity: 0.5;
+    filter: grayscale(1);
+}
+
+.badge-card.unlocked {
+    opacity: 1;
+    filter: none;
+    background: var(--pink-light);
+    border-color: var(--pink);
+}
+
+.badge-card span {
+    font-size: 32px;
+}
+
+.badge-card p {
+    color: var(--purple-dark);
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.badge-card small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* =========================================
+   المفضلة
+   ========================================= */
+
+.favorites-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.favorite-tab {
+    background: white;
+    color: var(--muted);
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+}
+
+.favorite-tab.active {
+    background: var(--purple-light);
+    color: var(--purple-dark);
+}
+
+.favorites-content {
+    display: grid;
+    gap: 13px;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 35px 15px;
+    background: white;
+    border: 1px dashed var(--pink);
+    border-radius: 18px;
+    color: var(--muted);
+}
+
+/* =========================================
+   التقدم
+   ========================================= */
+
+.progress-summary {
+    text-align: center;
+    background: linear-gradient(120deg, #fff0f7, #f1eaff);
+    padding: 30px;
+    border-radius: 24px;
+}
+
+.progress-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--purple) 0deg, var(--pink) 0deg, #e8deee 0deg);
+    position: relative;
+}
+
+.progress-circle::before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: white;
+    border-radius: 50%;
+}
+
+.progress-circle span {
+    position: relative;
+    z-index: 1;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--purple-dark);
+}
+
+.progress-summary h3 {
+    color: var(--purple-dark);
+    margin: 15px 0 5px;
+}
+
+.progress-summary p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.progress-details {
+    display: grid;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.progress-detail-card {
+    padding: 20px;
+    border-radius: 17px;
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.revision-notebook {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 20px;
+    margin-top: 25px;
+}
+
+.revision-notebook h3 {
+    color: var(--purple-dark);
+}
+
+.revision-notebook p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.revision-notebook textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 120px;
+    padding: 14px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    outline: none;
+    margin: 12px 0;
+    color: var(--text);
+}
+
+.success-message {
+    color: var(--success) !important;
+}
+
+/* =========================================
+   الإشعارات
+   ========================================= */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--purple-dark);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1000;
+    transition: 0.3s;
+    text-align: center;
+    max-width: 90%;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* =========================================
+   التذييل
+   ========================================= */
+
+.main-footer {
+    background: linear-gradient(120deg, #f8dbea, #e9ddff);
+    padding: 35px 15px;
+    text-align: center;
+    margin-top: 60px;
+}
+
+.footer-flower {
+    font-size: 35px;
+}
+
+.main-footer h3 {
+    color: var(--purple-dark);
+    font-size: 23px;
+}
+
+.main-footer p {
+    color: #806d8e;
+    font-size: 13px;
+}
+
+.footer-decoration {
+    margin: 12px;
+    font-size: 20px;
+}
+
+.main-footer small {
+    color: var(--muted);
+}
+
+.footer-duaa {
+    margin-top: 15px;
+}
+
+/* =========================================
+   الوضع الليلي
+   ========================================= */
+
+body.dark-mode {
+    --background: #211b2a;
+    --text: #f3eafa;
+    --muted: #c0aecb;
+    --border: #493b55;
+    --pink-light: #432b40;
+    --purple-light: #352b49;
+    --white: #30263b;
+
+    background: var(--background);
+    color: var(--text);
+}
+
+.dark-mode .main-header,
+.dark-mode .main-nav,
+.dark-mode .stat-card,
+.dark-mode .feature-card,
+.dark-mode .lesson-card,
+.dark-mode .challenge-card,
+.dark-mode .verse-card,
+.dark-mode .quiz-container,
+.dark-mode .verse-details,
+.dark-mode .lesson-viewer,
+.dark-mode .challenge-area,
+.dark-mode .revision-notebook,
+.dark-mode .progress-detail-card,
+.dark-mode .empty-message {
+    background: #30263b;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.dark-mode .brand h1,
+.dark-mode .page-heading h2,
+.dark-mode .stat-card h3,
+.dark-mode .feature-card h3,
+.dark-mode .lesson-card h4,
+.dark-mode .challenge-card h3,
+.dark-mode .section-heading h2,
+.dark-mode .section-heading h3,
+.dark-mode .verse-text {
+    color: #e6caff;
+}
+
+.dark-mode .matn-tools input,
+.dark-mode .matn-tools select,
+.dark-mode .revision-notebook textarea {
+    background: #30263b;
+    color: white;
+    border-color: var(--border);
+}
+
+.dark-mode .welcome-section,
+.dark-mode .daily-card,
+.dark-mode .matn-intro,
+.dark-mode .lesson-intro,
+.dark-mode .mindmap,
+.dark-mode .quiz-start,
+.dark-mode .quiz-result,
+.dark-mode .progress-summary,
+.dark-mode .main-footer {
+    background: linear-gradient(120deg, #432b40, #352b49);
+}
+
+.dark-mode .answer-option {
+    background: #382e43;
+    color: white;
+    border-color: var(--border);
+}
+
+.dark-mode .progress-circle::before {
+    background: #30263b;
+}
+
+.dark-mode .detail-section {
+    background: #382e43;
+}
+
+/* =========================================
+   الهاتف واللوحات الصغيرة
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .main-header {
+        padding: 14px 5%;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .main-nav {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 12px;
+    }
+
+    .nav-btn {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    main {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .welcome-section {
+        padding: 28px 22px;
+    }
+
+    .welcome-content h2 {
+        font-size: 30px;
+    }
+
+    .welcome-decoration {
+        font-size: 65px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .feature-grid,
+    .lesson-grid,
+    .challenge-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mindmap-branches {
+        grid-template-columns: 1fr;
+    }
+
+    .badges-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .matn-tools {
+        flex-direction: column;
+    }
+
+    .page-heading h2 {
+        font-size: 21px;
+    }
+
+    .verse-text {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .welcome-section {
+        padding: 23px 16px;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .welcome-content h2 {
+        font-size: 27px;
+    }
+
+    .brand-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .stat-card {
+        padding: 15px 8px;
+    }
+
+    .page-emoji {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .verse-card {
+        padding: 15px;
+    }
+}

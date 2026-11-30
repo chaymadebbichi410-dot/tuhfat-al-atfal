@@ -1,0 +1,909 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#a56acb">
+
+    <title>تحفة الأطفال | أكاديمية التجويد الذكية</title>
+
+    <meta name="description"
+          content="تطبيق تعليمي لتعلّم متن تحفة الأطفال وأحكام التجويد بطريقة سهلة وتفاعلية.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- شاشة التحميل -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-logo">🌸</div>
+        <h2>تحفة الأطفال</h2>
+        <p>رحلتك الجميلة مع التجويد</p>
+    </div>
+
+    <!-- رأس الصفحة -->
+    <header class="main-header">
+
+        <div class="brand">
+            <div class="brand-icon">📖</div>
+
+            <div>
+                <h1>تحفة الأطفال</h1>
+                <p>أكاديمية التجويد الذكية</p>
+            </div>
+        </div>
+
+        <button id="themeBtn" class="theme-btn" aria-label="تغيير المظهر">
+            🌙
+        </button>
+
+    </header>
+
+    <!-- القائمة الرئيسية -->
+    <nav class="main-nav">
+
+        <button class="nav-btn active" data-page="home">
+            🏠 الرئيسية
+        </button>
+
+        <button class="nav-btn" data-page="matn">
+            📜 المتن
+        </button>
+
+        <button class="nav-btn" data-page="lessons">
+            📚 الدروس
+        </button>
+
+        <button class="nav-btn" data-page="map">
+            🧠 خريطة التجويد
+        </button>
+
+        <button class="nav-btn" data-page="quiz">
+            ✨ الاختبارات
+        </button>
+
+        <button class="nav-btn" data-page="challenge">
+            🏆 التحدّيات
+        </button>
+
+        <button class="nav-btn" data-page="favorites">
+            💗 المفضّلة
+        </button>
+
+        <button class="nav-btn" data-page="progress">
+            🌷 تقدّمي
+        </button>
+
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="app">
+
+        <!-- ================================= -->
+        <!-- الصفحة الرئيسية -->
+        <!-- ================================= -->
+
+        <section id="home" class="page active">
+
+            <div class="welcome-section">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-label">
+                        🌸 مرحباً بك في رحلتك العلمية
+                    </span>
+
+                    <h2>
+                        تعلّمي التجويد<br>
+                        خطوة بخطوة
+                    </h2>
+
+                    <p>
+                        من حفظ أبيات تحفة الأطفال إلى فهم أحكام التجويد
+                        وتطبيقها بطريقة سهلة وممتعة.
+                    </p>
+
+                    <button class="primary-btn" data-go="matn">
+                        ابدئي رحلتك الآن ✨
+                    </button>
+
+                </div>
+
+                <div class="welcome-decoration">
+                    📖
+                    <span>🌷</span>
+                    <span>✨</span>
+                </div>
+
+            </div>
+
+            <!-- بطاقات الإحصائيات -->
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon">📜</div>
+                    <h3 id="totalVerses">61</h3>
+                    <p>أبيات المتن</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <h3 id="completedLessons">0</h3>
+                    <p>الدروس المكتملة</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <h3 id="quizScore">0</h3>
+                    <p>النقاط المكتسبة</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">💗</div>
+                    <h3 id="favoriteCount">0</h3>
+                    <p>المحفوظات</p>
+                </article>
+
+            </div>
+
+            <!-- متابعة التعلم -->
+
+            <div class="section-heading">
+                <h2>🌷 تابعي التعلّم</h2>
+                <p>اختاري أين تريدين البدء</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card" data-go="matn">
+                    <div class="feature-icon">📜</div>
+                    <h3>متن تحفة الأطفال</h3>
+                    <p>اقرئي الأبيات وتعرّفي على معانيها.</p>
+                    <span>ابدئي القراءة ←</span>
+                </article>
+
+                <article class="feature-card" data-go="lessons">
+                    <div class="feature-icon">📚</div>
+                    <h3>دروس التجويد</h3>
+                    <p>تعلّمي الأحكام بطريقة مبسّطة.</p>
+                    <span>اكتشفي الدروس ←</span>
+                </article>
+
+                <article class="feature-card" data-go="quiz">
+                    <div class="feature-icon">📝</div>
+                    <h3>اختبري معلوماتك</h3>
+                    <p>أسئلة تساعدك على تثبيت المعلومات.</p>
+                    <span>ابدئي الاختبار ←</span>
+                </article>
+
+                <article class="feature-card" data-go="challenge">
+                    <div class="feature-icon">🏆</div>
+                    <h3>تحدّي الحفظ</h3>
+                    <p>راجعي ما تعلّمته بطريقة ممتعة.</p>
+                    <span>ابدئي التحدّي ←</span>
+                </article>
+
+            </div>
+
+            <!-- ورد اليوم -->
+
+            <div class="daily-card">
+
+                <div class="daily-icon">🌼</div>
+
+                <div>
+                    <h3>وردي اليومي</h3>
+                    <p>
+                        اجعلي لك كل يوم وقتاً لحفظ بيت جديد
+                        وفهم حكم من أحكام التجويد.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- صفحة متن تحفة الأطفال -->
+        <!-- ================================= -->
+
+        <section id="matn" class="page">
+
+            <div class="page-heading">
+
+                <span class="page-emoji">📜</span>
+
+                <div>
+                    <h2>متن تحفة الأطفال</h2>
+                    <p>رحلة حفظ وفهم أبيات المنظومة</p>
+                </div>
+
+            </div>
+
+            <div class="matn-intro">
+
+                <h3>🌸 منظومة تحفة الأطفال والغلمان</h3>
+
+                <p>
+                    للإمام سليمان الجمزوري رحمه الله.
+                    تعلّمي الأبيات وافهمي الأحكام التي تتضمنها.
+                </p>
+
+            </div>
+
+            <div class="matn-tools">
+
+                <input
+                    type="search"
+                    id="searchVerse"
+                    placeholder="🔍 ابحثي عن بيت أو كلمة..."
+                    aria-label="البحث في الأبيات"
+                >
+
+                <select id="verseFilter">
+                    <option value="all">جميع الأبيات</option>
+                    <option value="unlearned">الأبيات غير المحفوظة</option>
+                    <option value="learned">الأبيات المحفوظة</option>
+                    <option value="favorite">الأبيات المفضّلة</option>
+                </select>
+
+            </div>
+
+            <div class="matn-progress">
+
+                <div class="progress-info">
+                    <span>تقدّم الحفظ</span>
+                    <strong id="matnProgressText">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div id="matnProgressBar" class="progress-fill"></div>
+                </div>
+
+            </div>
+
+            <div id="verseList" class="verse-list">
+
+                <!-- تُضاف الأبيات بواسطة JavaScript -->
+
+                <div class="empty-message">
+                    📖 سيتم عرض أبيات المتن هنا.
+                </div>
+
+            </div>
+
+            <div id="verseDetails" class="verse-details hidden">
+
+                <button id="closeVerseDetails" class="close-btn">
+                    ✖
+                </button>
+
+                <h3 id="detailVerseTitle">شرح البيت</h3>
+
+                <div id="detailVerseText" class="detail-verse-text"></div>
+
+                <div class="detail-section">
+                    <h4>💡 شرح مبسّط</h4>
+                    <p id="detailExplanation"></p>
+                </div>
+
+                <div class="detail-section">
+                    <h4>📌 الحكم التجويدي</h4>
+                    <p id="detailRule"></p>
+                </div>
+
+                <button id="markVerseLearned" class="primary-btn">
+                    ✓ علّمت هذا البيت
+                </button>
+
+                <button id="favoriteVerseBtn" class="secondary-btn">
+                    ♡ أضيفيه للمفضّلة
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- صفحة دروس التجويد -->
+        <!-- ================================= -->
+
+        <section id="lessons" class="page">
+
+            <div class="page-heading">
+
+                <span class="page-emoji">📚</span>
+
+                <div>
+                    <h2>مدرسة أحكام التجويد</h2>
+                    <p>افهمي الأحكام مع أمثلة وتطبيقات</p>
+                </div>
+
+            </div>
+
+            <div class="lesson-intro">
+                <h3>✨ تعلّمي بطريقة سهلة</h3>
+                <p>
+                    اختاري درساً، اقرئي الشرح، ثم جرّبي الإجابة
+                    عن الأسئلة لتثبيت معلوماتك.
+                </p>
+            </div>
+
+            <div class="lesson-category">
+
+                <h3>🌸 أحكام النون الساكنة والتنوين</h3>
+
+                <div class="lesson-grid">
+
+                    <article class="lesson-card" data-lesson="izhar">
+                        <span class="lesson-symbol">🌼</span>
+                        <h4>الإظهار الحلقي</h4>
+                        <p>التعرّف على حروف الإظهار وطريقة النطق.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                    <article class="lesson-card" data-lesson="idgham">
+                        <span class="lesson-symbol">💜</span>
+                        <h4>الإدغام</h4>
+                        <p>الإدغام بغنة وبغير غنة.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                    <article class="lesson-card" data-lesson="iqlab">
+                        <span class="lesson-symbol">🌷</span>
+                        <h4>الإقلاب</h4>
+                        <p>حرف الإقلاب وكيفية تطبيق الحكم.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                    <article class="lesson-card" data-lesson="ikhfa">
+                        <span class="lesson-symbol">🌸</span>
+                        <h4>الإخفاء الحقيقي</h4>
+                        <p>حروف الإخفاء وطريقة أدائه.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                </div>
+
+            </div>
+
+            <div class="lesson-category">
+
+                <h3>💗 أحكام الميم الساكنة</h3>
+
+                <div class="lesson-grid">
+
+                    <article class="lesson-card" data-lesson="meem_ikhfa">
+                        <span class="lesson-symbol">🌺</span>
+                        <h4>الإخفاء الشفوي</h4>
+                        <p>حكم الميم الساكنة عند الباء.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                    <article class="lesson-card" data-lesson="meem_idgham">
+                        <span class="lesson-symbol">💜</span>
+                        <h4>الإدغام الشفوي</h4>
+                        <p>إدغام الميم الساكنة في الميم.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                    <article class="lesson-card" data-lesson="meem_izhar">
+                        <span class="lesson-symbol">🌼</span>
+                        <h4>الإظهار الشفوي</h4>
+                        <p>حكم الميم الساكنة عند باقي الحروف.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                </div>
+
+            </div>
+
+            <div class="lesson-category">
+
+                <h3>✨ أحكام أخرى</h3>
+
+                <div class="lesson-grid">
+
+                    <article class="lesson-card" data-lesson="ghunnah">
+                        <span class="lesson-symbol">🌷</span>
+                        <h4>النون والميم المشددتان</h4>
+                        <p>الغنة ومقدارها.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                    <article class="lesson-card" data-lesson="madd">
+                        <span class="lesson-symbol">📖</span>
+                        <h4>أحكام المدود</h4>
+                        <p>التعرّف على أنواع المد وأحكامها.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                    <article class="lesson-card" data-lesson="lam">
+                        <span class="lesson-symbol">💎</span>
+                        <h4>أحكام اللام</h4>
+                        <p>لام التعريف ولام لفظ الجلالة.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                    <article class="lesson-card" data-lesson="makharij">
+                        <span class="lesson-symbol">🌸</span>
+                        <h4>مخارج الحروف</h4>
+                        <p>التعرّف على مخارج الحروف العربية.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                    <article class="lesson-card" data-lesson="sifat">
+                        <span class="lesson-symbol">🌿</span>
+                        <h4>صفات الحروف</h4>
+                        <p>التعرّف على صفات الحروف.</p>
+                        <span class="lesson-status">ابدئي الدرس ←</span>
+                    </article>
+
+                </div>
+
+            </div>
+
+            <div id="lessonViewer" class="lesson-viewer hidden">
+
+                <button id="closeLesson" class="close-btn">✖</button>
+
+                <h3 id="lessonTitle">عنوان الدرس</h3>
+
+                <div id="lessonContent"></div>
+
+                <button id="completeLesson" class="primary-btn">
+                    ✓ إتمام الدرس
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- خريطة التجويد -->
+        <!-- ================================= -->
+
+        <section id="map" class="page">
+
+            <div class="page-heading">
+
+                <span class="page-emoji">🧠</span>
+
+                <div>
+                    <h2>خريطة التجويد الذهنية</h2>
+                    <p>شاهدي كيف ترتبط أحكام التجويد ببعضها</p>
+                </div>
+
+            </div>
+
+            <div class="mindmap">
+
+                <div class="mindmap-center">
+                    📖 علم التجويد
+                </div>
+
+                <div class="mindmap-branches">
+
+                    <button class="mindmap-node" data-go="lessons">
+                        🌸 النون الساكنة والتنوين
+                    </button>
+
+                    <button class="mindmap-node" data-go="lessons">
+                        💜 الميم الساكنة
+                    </button>
+
+                    <button class="mindmap-node" data-go="lessons">
+                        🌷 الغنة
+                    </button>
+
+                    <button class="mindmap-node" data-go="lessons">
+                        ✨ المدود
+                    </button>
+
+                    <button class="mindmap-node" data-go="lessons">
+                        🌼 أحكام اللام
+                    </button>
+
+                    <button class="mindmap-node" data-go="lessons">
+                        💎 مخارج الحروف
+                    </button>
+
+                    <button class="mindmap-node" data-go="lessons">
+                        🌿 صفات الحروف
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="info-note">
+                <strong>💡 تذكّري:</strong>
+                هذه الخريطة وسيلة لتنظيم الدروس، وليست بديلاً عن
+                التعلّم من معلمة متقنة.
+            </div>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- صفحة الاختبارات -->
+        <!-- ================================= -->
+
+        <section id="quiz" class="page">
+
+            <div class="page-heading">
+
+                <span class="page-emoji">📝</span>
+
+                <div>
+                    <h2>اختبري معلوماتك</h2>
+                    <p>تعلّمي من خلال الأسئلة والتطبيقات</p>
+                </div>
+
+            </div>
+
+            <div class="quiz-start" id="quizStart">
+
+                <div class="quiz-decoration">🌟</div>
+
+                <h3>هل أنت مستعدة؟</h3>
+
+                <p>
+                    اختبري معلوماتك في أحكام التجويد
+                    واكتشفي مدى تقدّمك.
+                </p>
+
+                <button id="startQuiz" class="primary-btn">
+                    ابدئي الاختبار
+                </button>
+
+            </div>
+
+            <div id="quizContainer" class="quiz-container hidden">
+
+                <div class="quiz-top">
+
+                    <span id="questionNumber">السؤال 1</span>
+
+                    <span id="questionPoints">⭐ 0 نقطة</span>
+
+                </div>
+
+                <div class="quiz-progress-track">
+                    <div id="quizProgressBar" class="progress-fill"></div>
+                </div>
+
+                <h3 id="questionText">السؤال يظهر هنا</h3>
+
+                <div id="answersContainer" class="answers-container">
+
+                    <!-- الإجابات تُضاف بواسطة JavaScript -->
+
+                </div>
+
+                <p id="answerFeedback" class="answer-feedback"></p>
+
+                <button id="nextQuestion" class="primary-btn hidden">
+                    السؤال التالي ←
+                </button>
+
+            </div>
+
+            <div id="quizResult" class="quiz-result hidden">
+
+                <div class="result-icon">🏆</div>
+
+                <h3>أحسنتِ!</h3>
+
+                <p id="resultText"></p>
+
+                <button id="retryQuiz" class="primary-btn">
+                    أعيدي الاختبار
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- تحدّي الحفظ -->
+        <!-- ================================= -->
+
+        <section id="challenge" class="page">
+
+            <div class="page-heading">
+
+                <span class="page-emoji">🏆</span>
+
+                <div>
+                    <h2>تحدّيات الحفظ</h2>
+                    <p>راجعي معلوماتك بطريقة ممتعة</p>
+                </div>
+
+            </div>
+
+            <div class="challenge-grid">
+
+                <article class="challenge-card">
+
+                    <div class="challenge-icon">🧩</div>
+
+                    <h3>أكملي البيت</h3>
+
+                    <p>
+                        تذكّري الكلمات الناقصة من أبيات المتن.
+                    </p>
+
+                    <button id="completeVerseChallenge" class="secondary-btn">
+                        ابدئي التحدّي
+                    </button>
+
+                </article>
+
+                <article class="challenge-card">
+
+                    <div class="challenge-icon">🔤</div>
+
+                    <h3>رتّبي الكلمات</h3>
+
+                    <p>
+                        رتّبي الكلمات لتكوين البيت الصحيح.
+                    </p>
+
+                    <button id="wordOrderChallenge" class="secondary-btn">
+                        ابدئي التحدّي
+                    </button>
+
+                </article>
+
+                <article class="challenge-card">
+
+                    <div class="challenge-icon">🔎</div>
+
+                    <h3>اكتشفي الحكم</h3>
+
+                    <p>
+                        تعرّفي على الحكم التجويدي من المثال.
+                    </p>
+
+                    <button id="identifyRuleChallenge" class="secondary-btn">
+                        ابدئي التحدّي
+                    </button>
+
+                </article>
+
+            </div>
+
+            <div id="challengeArea" class="challenge-area hidden">
+
+                <button id="closeChallenge" class="close-btn">✖</button>
+
+                <h3 id="challengeTitle">التحدّي</h3>
+
+                <div id="challengeContent"></div>
+
+                <p id="challengeFeedback"></p>
+
+            </div>
+
+            <!-- الأوسمة -->
+
+            <div class="section-heading">
+                <h3>🌟 أوسمتك التعليمية</h3>
+                <p>اجمعي الأوسمة مع كل إنجاز</p>
+            </div>
+
+            <div class="badges-grid">
+
+                <div class="badge-card" id="badgeBeginner">
+                    <span>🌱</span>
+                    <p>زهرة البداية</p>
+                    <small>ابدئي رحلتك</small>
+                </div>
+
+                <div class="badge-card" id="badgeMemorization">
+                    <span>📖</span>
+                    <p>نجمة الحفظ</p>
+                    <small>احفظي أبياتاً من المتن</small>
+                </div>
+
+                <div class="badge-card" id="badgeLessons">
+                    <span>🎓</span>
+                    <p>طالبة التجويد</p>
+                    <small>أكملي الدروس</small>
+                </div>
+
+                <div class="badge-card" id="badgeQuiz">
+                    <span>🏆</span>
+                    <p>متميّزة الأحكام</p>
+                    <small>اجتازي الاختبارات</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- المفضّلة -->
+        <!-- ================================= -->
+
+        <section id="favorites" class="page">
+
+            <div class="page-heading">
+
+                <span class="page-emoji">💗</span>
+
+                <div>
+                    <h2>مكتبتي المفضّلة</h2>
+                    <p>كل ما حفظتِه للعودة إليه بسهولة</p>
+                </div>
+
+            </div>
+
+            <div class="favorites-tabs">
+
+                <button class="favorite-tab active" data-fav="verses">
+                    📜 الأبيات
+                </button>
+
+                <button class="favorite-tab" data-fav="lessons">
+                    📚 الدروس
+                </button>
+
+                <button class="favorite-tab" data-fav="notes">
+                    📝 ملاحظاتي
+                </button>
+
+            </div>
+
+            <div id="favoritesContent" class="favorites-content">
+
+                <div class="empty-message">
+                    💗 لم تضيفي أي عنصر إلى المفضّلة بعد.
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- متابعة التقدّم -->
+        <!-- ================================= -->
+
+        <section id="progress" class="page">
+
+            <div class="page-heading">
+
+                <span class="page-emoji">🌷</span>
+
+                <div>
+                    <h2>رحلة إنجازاتك</h2>
+                    <p>شاهدي ما حقّقتِه في رحلتك التعليمية</p>
+                </div>
+
+            </div>
+
+            <div class="progress-summary">
+
+                <div class="progress-circle" id="overallProgress">
+                    <span id="overallProgressText">0%</span>
+                </div>
+
+                <h3>تقدّمك الإجمالي</h3>
+
+                <p>كل خطوة صغيرة تقرّبك من هدفك 🌸</p>
+
+            </div>
+
+            <div class="progress-details">
+
+                <div class="progress-detail-card">
+
+                    <div class="progress-info">
+                        <span>📜 حفظ الأبيات</span>
+                        <strong id="learnedVersesCount">0 / 61</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="versesProgress" class="progress-fill"></div>
+                    </div>
+
+                </div>
+
+                <div class="progress-detail-card">
+
+                    <div class="progress-info">
+                        <span>📚 إكمال الدروس</span>
+                        <strong id="lessonsProgressText">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="lessonsProgress" class="progress-fill"></div>
+                    </div>
+
+                </div>
+
+                <div class="progress-detail-card">
+
+                    <div class="progress-info">
+                        <span>📝 نقاط الاختبارات</span>
+                        <strong id="totalPoints">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- دفتر المراجعة -->
+
+            <div class="revision-notebook">
+
+                <h3>📔 دفتر المراجعة الشخصي</h3>
+
+                <p>
+                    اكتبي ملاحظاتك والأسئلة التي تريدين مراجعتها.
+                </p>
+
+                <textarea
+                    id="revisionNotes"
+                    placeholder="اكتبي ملاحظاتك هنا..."
+                    rows="5"
+                ></textarea>
+
+                <button id="saveNotes" class="primary-btn">
+                    💾 حفظ الملاحظات
+                </button>
+
+                <p id="notesMessage" class="success-message"></p>
+
+            </div>
+
+            <button id="resetProgress" class="danger-btn">
+                إعادة ضبط التقدّم
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- نافذة الإشعارات -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="main-footer">
+
+        <div class="footer-flower">🌸</div>
+
+        <h3>تحفة الأطفال</h3>
+
+        <p>
+            رحلة جميلة من حفظ المتن إلى إتقان أحكام التجويد.
+        </p>
+
+        <div class="footer-decoration">
+            🤍 💜 🌷
+        </div>
+
+        <small>
+            جميع الحقوق محفوظة © 2026
+        </small>
+
+        <p class="footer-duaa">
+            اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا.
+        </p>
+
+    </footer>
+
+    <!-- ملف JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
