@@ -1,0 +1,12 @@
+
+{
+  "name": "تحفة الأطفال | أكاديمية التجويد الذكية",
+  "short_name": "تحفة الأطفال",
+  "description": "رحلتك لتعلّم وحفظ متن تحفة الأطفال وأحكام التجويد",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff7fc",
+  "theme_color": "#a56acb"
+}
